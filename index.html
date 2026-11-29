@@ -1,0 +1,166 @@
+<html>
+
+<head>
+	<title>Mapa lesov – LC Bratislava</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="author" content="Ing. Stanislav Motyčkai">
+	<meta name="description" content="Interactive Map of State Nature Conservancy of Slovak republic">
+	<meta name="keywords" content="Webgis,Map,ŠOP SR,Heron-mc,Openlayers">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="Cache-control" content="no-cache">
+	<meta http-equiv="Pragma" content="no-cache">
+
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="https://www.sopsr.sk/web/images/favicon.ico" />
+
+	<!-- External lib: ExtJS -->
+	<link rel="stylesheet" type="text/css" href="https://lib.heron-mc.org/ext/3.4.1.1/resources/css/ext-all.css">
+	<!--link rel="stylesheet" type="text/css" href="../lib/heron-mc/apps/previewapp/external/ext/3.4.0/resources/css/ext-all.css"-->
+	<script type="text/javascript" src="https://lib.heron-mc.org/ext/3.4.1.1/adapter/ext/ext-base.js"></script>
+	<script type="text/javascript" src="https://lib.heron-mc.org/ext/3.4.1.1/ext-all.js"></script>
+
+	<!-- External lib: Proj4JS (reproject lib) -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/1.1.0/proj4js-compressed.js"
+		type="text/javascript"></script>
+	<!--script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.3.3/proj4.js" type="text/javascript"></script-->
+	<!--script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.3.15/proj4.js" type="text/javascript"></script-->
+
+	<!-- External lib: OpenLayers -->
+	<link rel="stylesheet" type="text/css"
+		href="https://cdnjs.cloudflare.com/ajax/libs/openlayers/2.13.1/theme/default/style.css">
+	<script type="text/javascript"
+		src="https://cdnjs.cloudflare.com/ajax/libs/openlayers/2.13.1/OpenLayers.js"></script>
+	<!-- SM, 03.03.2017 >>> -->
+
+	<style>
+		.olControlAttribution {
+			font-size: smaller;
+			/*background-color: white;*/
+			width: 55%;
+			height: 62px;
+			background-image: url("https://www.ssj.sk/sk/images/design/logo_sop.png");
+			background-repeat: no-repeat;
+			background-size: 38px auto;
+			background-position: right center;
+			opacity: 0.7;
+			filter: alpha(opacity=70);
+			left: 3px;
+			bottom: 0px;
+			position: absolute;
+			display: block;
+			/*border: 1px solid blue;*/
+			vertical-align: bottom;
+		}
+
+		.olControlAttribution span {
+			background-color: white;
+		}
+	</style>
+
+	<!-- SM, 03.03.2017 <<< -->
+	<!--script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/openlayers/2.13.1/lib/OpenLayers/Layer/ArcGISCache.js"></script-->
+	<!--script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/openlayers/2.13.1/lib/Firebug/firebug.js"></script-->
+
+	<!--script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?sensor=false"></script-->
+
+	<!-- External lib: GeoExt -->
+	<script src="https://lib.heron-mc.org/geoext/1.1/script/GeoExt.js" type="text/javascript"></script>
+	<link rel="stylesheet" type="text/css" href="https://lib.heron-mc.org/heron/latest/ux/gxp/git/src/theme/all.css">
+	<script type="text/javascript" src="https://lib.heron-mc.org/heron/latest/ux/gxp/gxp.js"></script>
+	<!--script src="../lib/heron-latest/ux/gxp/gxp.js"></script-->
+
+	<link rel="stylesheet" type="text/css" href="https://lib.heron-mc.org/heron/latest/resources/css/default.css">
+	<!--link rel="stylesheet" type="text/css" href="../lib/heron-latest/resources/css/default.css"-->
+
+	<!-- External lib: Editor -->
+	<script src="https://lib.heron-mc.org/heron/latest/ux/oleditor/ole/client/lib/Editor/Lang/en.js"
+		type="text/javascript"></script>
+	<script src="https://lib.heron-mc.org/heron/latest/ux/oleditor/ole/ole.min.js" type="text/javascript"></script>
+	<!--script src="../lib/heron-latest/ux/oleditor/ole/client/lib/Editor/Lang/en.js" type="text/javascript"></script>
+<script src="../lib/heron-latest/ux/oleditor/ole/ole.min.js" type="text/javascript"></script-->
+
+	<!--link rel="stylesheet" href="http://lib.heron-mc.org/heron/latest/ux/timeslider/css/dateslider.css"-->
+
+	<link rel="stylesheet" type="text/css" href="https://lib.heron-mc.org/heron/latest/resources/css/default.css">
+	<!--link rel="stylesheet" type="text/css" href="../lib/heron-latest/resources/css/default.css"-->
+	<link rel="stylesheet" type="text/css"
+		href="https://lib.heron-mc.org/heron/latest/ux/oleditor/ole/client/theme/geosilk/geosilk.css">
+	<!--link rel="stylesheet" type="text/css" href="../lib/heron-latest/ux/oleditor/ole/client/theme/geosilk/geosilk.css"-->
+
+	<!-- application -->
+	<!--script type="text/javascript" src="http://lib.heron-mc.org/heron/latest/lib/DynLoader.js"></script-->
+
+	<!-- Script and css resources for printpreview ux -->
+	<script type="text/javascript"
+		src="https://lib.heron-mc.org/heron/latest/ux/printpreview/lib/GeoExt.ux/PrintPreview.js"></script>
+	<script type="text/javascript"
+		src="https://lib.heron-mc.org/heron/latest/ux/printpreview/lib/locale/PrintPreview-en.js"></script>
+	<link rel="stylesheet" type="text/css"
+		href="https://lib.heron-mc.org/heron/latest/ux/printpreview/resources/css/printpreview.css">
+
+	<!--script src="http://lib.heron-mc.org/heron/latest/lib/i18n/cs_CZ.js" type="text/javascript"></script-->
+	<script src="https://lib.heron-mc.org/heron/latest/lib/i18n/sk_SK.js" type="text/javascript"></script>
+	<!--script src="http://lib.heron-mc.org/heron/latest/script/Heron.js" type="text/javascript"></script-->
+	<script src="https://lib.heron-mc.org/heron/latest/script/Heron-with-ux.js" type="text/javascript"></script>
+	<!--script src="../lib/heron-latest/script/Heron.js" type="text/javascript"></script-->
+
+	<!--script type="text/javascript" src="http://lib.heron-mc.org/openlayers/2.12/lib/OpenLayers/Lang/sk.js"></script>
+<script type="text/javascript">OpenLayers.Lang.setCode('sk');</script-->
+
+	<!--script type="text/javascript" src="http://lib.heron-mc.org/heron/latest/ux/timeslider/js/date-en-US.js"></script>
+<script type="text/javascript" src="http://lib.heron-mc.org/heron/latest/ux/timeslider/js/dateslider.js"></script>
+<script type="text/javascript" src="http://lib.heron-mc.org/heron/latest/ux/timeslider/js/TimeSliderPanel.js"></script-->
+
+	<script type="text/javascript" src="js/init.js"></script>
+
+
+	<script type="text/javascript">
+		Heron.scratch.layermap = {};
+	</script>
+
+	<script type="text/javascript" src="js/layers/base.js"></script>
+	<script type="text/javascript" src="js/layers/ostatne.js?v=2"></script>
+	<script type="text/javascript" src="js/layers/chranene_stromy.js"></script>
+
+	<script type="text/javascript" src="js/layer_common.js"></script>
+	<script type="text/javascript" src="js/external_layer_parser.js"></script>
+	<script type="text/javascript" src="js/local_layer_loader.js"></script>
+
+
+    <script src="js/layers/bratislava_psol_style.js?v=5"></script>
+    <script src="js/layers/bratislava_psol.js?v=7"></script>
+	<script type="text/javascript" src="js/config/heron_layers.js?v=2"></script>
+	<script type="text/javascript" src="js/config/heron_layertree.js?v=2"></script>
+	<script type="text/javascript" src="js/vector_search.js?v=9"></script>
+	<script type="text/javascript" src="js/config/heron_config.js?v=5"></script></head>
+
+<body>
+<svg width='0' height='0' style='position:absolute'>
+<defs>
+  <!-- Fialové zvislé čiary, riedke (VT5-6) -->
+  <pattern id="pattern_vt5_6" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+    <line x1="4" y1="0" x2="4" y2="8" stroke="#6A0DAD" stroke-width="1.5"/>
+  </pattern>
+  <!-- Fialové zvislé čiary, husté (VT7) -->
+  <pattern id="pattern_vt7" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+    <line x1="2" y1="0" x2="2" y2="4" stroke="#6A0DAD" stroke-width="2"/>
+  </pattern>
+</defs>
+</svg>
+<svg width='0' height='0' style='position:absolute'>
+<defs>
+  <!-- PSoL Bratislava: drobné bodky podľa obhospodarovateľa (štátne / mestské / ostatné lesy) -->
+  <pattern id="pattern_psol_statne" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.2" fill="#0B4F1C"/>
+  </pattern>
+  <pattern id="pattern_psol_mestske" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.2" fill="#7B1FA2"/>
+  </pattern>
+  <pattern id="pattern_psol_ostatni" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.2" fill="#E65100"/>
+  </pattern>
+</defs>
+</svg>
+</body>
+
+</html>
