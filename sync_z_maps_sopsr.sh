@@ -15,8 +15,8 @@ for f in bratislava_psol_style.js bratislava_psol.js; do
   [ -n "$v" ] && sed -i "s#js/layers/$f?v=[^\"]*#$v#" index.html
 done
 
-# vzory výplní PSoL (pattern_psol_*) sú v index.html — pri ich zmene treba blok preniesť ručne
-if ! diff <(grep -A2 'pattern id="pattern_psol_' "$SRC/index.html") <(grep -A2 'pattern id="pattern_psol_' index.html) >/dev/null; then
-  echo "POZOR: vzory pattern_psol_* v $SRC/index.html sa líšia od tunajších, prenes ich ručne." >&2
+# vzory výplní (pattern_psol_*, pattern_vt*) sú v index.html — pri ich zmene treba blok preniesť ručne
+if ! diff <(grep -E -A2 'pattern id="pattern_(psol_|vt)' "$SRC/index.html") <(grep -E -A2 'pattern id="pattern_(psol_|vt)' index.html) >/dev/null; then
+  echo "POZOR: vzory pattern_psol_*/pattern_vt* v $SRC/index.html sa líšia od tunajších, prenes ich ručne." >&2
 fi
 git status --short
